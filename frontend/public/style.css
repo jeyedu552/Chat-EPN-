@@ -1,0 +1,127 @@
+/* Variables para el modo oscuro (Default) */
+:root {
+    --bg-main: #121212;
+    --bg-sidebar: #1e1e1e;
+    --bg-header: #2c2c2c;
+    --text-main: #ffffff;
+    --bubble-sent: #2d2d2d; 
+    --bubble-received: #87CEEB; 
+    --btn-send: #87CEEB;
+    /* NUEVAS VARIABLES DE TEXTO */
+    --bubble-text-sent: #ffffff;
+    --bubble-text-received: #ffffff;
+    --sidebar-border: rgba(255, 255, 255, 0.1); /* Borde claro para modo oscuro */
+}
+
+/* Variables para el modo claro */
+body.light-mode {
+    --bg-main: #f5f5f5;
+    --bg-sidebar: #ffffff;
+    --bg-header: #007bff;
+    --text-main: #333333;
+    --bubble-sent: #dcf8c6; 
+    --bubble-received: #ffffff;
+    --btn-send: #007bff;
+    /* NUEVAS VARIABLES DE TEXTO */
+    --bubble-text-sent: #333333; /* Gris oscuro para leer bien sobre el verde */
+    --bubble-text-received: #333333; /* Gris oscuro para leer bien sobre el blanco */
+    --sidebar-border: rgba(0, 0, 0, 0.1); /* Borde oscuro para modo claro */
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+    margin: 0;
+    overflow: hidden; /* Evita scroll en todo el body */
+}
+
+/* Layout */
+.chat-sidebar {
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--sidebar-border);
+}
+
+.sidebar-text {
+    color: var(--text-main) !important;
+}
+
+.chat-header, .header-bar {
+    background-color: var(--bg-header);
+}
+
+.chat-main {
+    background-color: var(--bg-main);
+}
+
+/* Burbujas de chat */
+.message-container {
+    display: flex;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.message-bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 20px;
+    position: relative;
+    word-wrap: break-word;
+}
+
+/* Mensajes enviados (Propios) - Derecha */
+.message-sent {
+    justify-content: flex-end;
+}
+.message-sent .message-bubble {
+    background-color: var(--bubble-sent);
+    color: var(--bubble-text-sent); /* Ahora usa la variable dinámica */
+    border-bottom-right-radius: 5px; 
+}
+
+/* Mensajes recibidos (Otros) - Izquierda */
+.message-received {
+    justify-content: flex-start;
+}
+.message-received .message-bubble {
+    background-color: var(--bubble-received);
+    color: var(--bubble-text-received); /* Ahora usa la variable dinámica */
+    border-bottom-left-radius: 5px;
+    /* Añadimos una sombra suave para que la burbuja blanca no se pierda en el fondo claro */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15) !important; 
+}
+
+.username-label {
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 3px;
+    opacity: 0.8;
+}
+
+/* Área del Input */
+.chat-input-area {
+    background-color: var(--bg-sidebar);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.send-icon-btn {
+    background-color: var(--btn-send);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    transition: transform 0.2s;
+}
+
+.send-icon-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.card {
+    background-color: var(--bg-sidebar);
+    color: var(--text-main);
+    border: none;
+}
